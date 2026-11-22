@@ -14,6 +14,9 @@ importers:
       '@astrojs/sitemap':
         specifier: 3.7.4
         version: 3.7.4
+      '@nohead/astro':
+        specifier: 0.3.0
+        version: 0.3.0(astro@7.4.8(@types/node@26.6.6)(yaml@2.9.1))
       '@nohead/sdk':
         specifier: 0.25.0
         version: 0.25.0
@@ -473,10 +476,20 @@ packages:
   '@nodable/entities@3.1.0':
     resolution: {integrity: sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==}
 
+  '@nohead/astro@0.3.0':
+    resolution: {integrity: sha512-vBfSRtHbQQcN9qIlmOkGoLPJ3h90SxT5Fmlt8MQzXJhlBis0tYoycsswr6tyH5n2zWWJIkLVNFjK1n1eWaJPiQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      astro: '>=5.9.0'
+
   '@nohead/cli@0.12.0':
     resolution: {integrity: sha512-DI+lFluY8UPkzBFRkfnYN/uX/EWEc/yG43jovgn0ym+txiPtFpguJzthbLOM5587Hp4QM9izBxe3Wap0B49aOQ==}
     engines: {node: '>=26'}
     hasBin: true
+
+  '@nohead/sdk@0.21.0':
+    resolution: {integrity: sha512-3Ze6WsX5xxColxzKIIxlAAN9TVgAODy3XrNAEQBK79CkMrOlQePY0FmW1XJj5s53qbLs4V5MarCQlMfAltvWpg==}
+    engines: {node: '>=22'}
 
   '@nohead/sdk@0.25.0':
     resolution: {integrity: sha512-tbKyXaOrbX0fVWKbxChFYjs3a1fFCMC9kQ7VbWCjJZhKFCNUO0zeS3gNyTJiPMZRUBmqm1SmMdmUAJPG3JngLQ==}
@@ -2195,12 +2208,20 @@ snapshots:
 
   '@nodable/entities@3.1.0': {}
 
+  '@nohead/astro@0.3.0(astro@7.4.8(@types/node@26.6.6)(yaml@2.9.1))':
+    dependencies:
+      '@nohead/sdk': 0.21.0
+      astro: 7.4.8(@types/node@26.6.6)(yaml@2.9.1)
+      yaml: 2.9.1
+
   '@nohead/cli@0.12.0':
     dependencies:
       '@nohead/sdk': 0.25.0
       '@sindresorhus/slugify': 4.0.1
       commander: 15.0.0
       yaml: 2.9.1
+
+  '@nohead/sdk@0.21.0': {}
 
   '@nohead/sdk@0.25.0': {}
 
