@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description, image = leadPhoto } = Astro.props
-const siteName = "Long Section"
+const siteName = "0xbinder"
 // Built as files (posts/<slug>.html), served without the extension.
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "")
 const fullTitle = title ? `${title} · ${siteName}` : siteName
@@ -27,10 +27,10 @@ const ogImage = image
   : undefined
 /** Each item is current on its own pages and the ones below it. */
 const nav = [
-  { href: "/", label: "Work", current: path === "/" || path.startsWith("/work") },
+  { href: "/", label: "Projects", current: path === "/" || path.startsWith("/work") },
   {
     href: "/journal",
-    label: "Journal",
+    label: "Posts",
     current: ["/journal", "/posts", "/categories"].some((p) => path.startsWith(p)),
   },
   {
@@ -70,7 +70,7 @@ const nav = [
       </>
     )}
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
-    <link rel="alternate" type="application/rss+xml" title="Long Section Journal" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="0xbinder Writeups" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
@@ -86,7 +86,7 @@ const nav = [
       </div>
       <header class="grid site-header">
         <a href="/" class="wordmark display">
-          Long Section
+          0xbinder
         </a>
         <nav aria-label="Main">
           {nav.map(({ href, label, current }) => (
@@ -109,7 +109,7 @@ const nav = [
       </main>
       <Promo />
       <footer class="grid site-footer">
-        <p>Long Section, a Nohead portfolio starter.</p>
+        <p>0xbinder. Notes on Android and iOS security, reverse engineering, and exploitation.</p>
         <nav aria-label="Footer">
           <a href="/about">About</a>
           <a href="/colophon">Colophon</a>

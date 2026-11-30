@@ -6,22 +6,21 @@ import ProjectCards from "../components/ProjectCards.astro"
 import { posts, projects } from "../lib/content"
 ---
 
-<Base description="Long Section is an architecture studio in Dublin and Copenhagen. We design buildings and the places around them, and repair old ones.">
+<Base description="0xbinder writes in depth about Android and iOS security, vulnerability research, reverse engineering and exploitation.">
   <section class="grid intro">
-    <h1 class="display">We design buildings, old and new.</h1>
+    <h1 class="display">Android & iOS security, taken apart.</h1>
     <p>
-      Long Section is an architecture studio of seven (and a dog) in Dublin and Copenhagen: new buildings, the
-      places around them, and old ones made to work again.
+      0xbinder writes in depth about Android and iOS security, vulnerability research, reverse engineering and exploitation.
     </p>
   </section>
 
-  <section aria-label="Work">
+  <section aria-label="Projects">
     <ProjectCards projects={projects} eager />
   </section>
 
   <JournalStrip
     posts={posts.slice(0, 4)}
-    heading="From the journal"
+    heading="Latest writeups"
     more={{ href: "/journal", label: "All posts" }}
   />
 </Base>

@@ -22,9 +22,9 @@ export async function GET(context: APIContext) {
     })
   )
   return rss({
-    title: "Long Section Journal",
+    title: "0xbinder Writeups",
     description:
-      "Notes from Long Section, an architecture studio. Long Section is fictional: this is a demo of a Nohead portfolio starter.",
+      "Writeups on mobile application security, dynamic instrumentation and binary exploitation by 0xbinder.",
     site: context.site!,
     // The site's addresses have no trailing slash (astro.config.mjs).
     trailingSlash: false,
