@@ -1,28 +1,39 @@
+# Builds the site with content from Nohead and publishes it to GitHub Pages:
+# on every push to main, once a day, and on demand.
 name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       NOHEAD_API_KEY: ${{ secrets.NOHEAD_API_KEY }}
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_NOHEAD_SEARCH_TOKEN: ${{ vars.PUBLIC_NOHEAD_SEARCH_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 12
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -31,9 +42,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
