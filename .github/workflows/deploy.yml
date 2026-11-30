@@ -22,9 +22,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: github-pages
     env:
       NOHEAD_API_KEY: ${{ secrets.NOHEAD_API_KEY }}
-      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_URL: ${{ secrets.SITE_URL }}
       PUBLIC_NOHEAD_SEARCH_TOKEN: ${{ vars.PUBLIC_NOHEAD_SEARCH_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
